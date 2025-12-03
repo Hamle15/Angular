@@ -1,0 +1,15 @@
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+  @if (images().length > 0){
+    @for (gif of images(); track gif)
+    {
+      <gif-app-list-items [urls]="gif.url"/>
+    }
+  } @else {
+    <p class="text-center text-gray-500">No hay gifs para mostrar</p>
+  }
+
+</div>
+
+
+

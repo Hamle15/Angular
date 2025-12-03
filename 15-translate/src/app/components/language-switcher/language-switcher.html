@@ -1,0 +1,38 @@
+<div class="flex items-center gap-4">
+  <app-card-language
+    [language]="firstLanguage()"
+    [image]="firstImage()"
+    (click)="openModal('first')"
+    class="cursor-pointer"
+  />
+
+  <button class="swap-btn" (click)="swap()">
+    ⇅
+  </button>
+
+  <app-card-language
+    [language]="secondLanguage()"
+    [image]="secondImage()"
+    (click)="openModal('second')"
+    class="cursor-pointer"
+  />
+</div>
+
+<!-- Modal -->
+@if (showModal()) {
+  <div class="modal-backdrop" (click)="closeModal()"></div>
+
+  <div class="modal">
+    <h3>Selecciona un idioma</h3>
+
+    <ul>
+      @for (lang of languages(); track lang.language) {
+        <li (click)="selectLanguage(lang)">
+          {{ lang.language }}
+        </li>
+      }
+    </ul>
+
+    <button (click)="closeModal()">Cerrar</button>
+  </div>
+}
